@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Калькулятор стекла для лестницы</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background: #f2f2f2;
+			padding: 20px;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: auto;
+			background: #fff;
+			padding: 20px;
+			border-radius: 8px;
+		}
+
+		.row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 20px;
+		}
+
+		.col {
+			flex: 1 1 300px;
+			min-width: 280px;
+		}
+
+		input,
+		button {
+			width: 100%;
+			padding: 12px;
+			margin-top: 10px;
+			font-size: 16px;
+			cursor: pointer;
+		}
+
+		svg {
+			width: 100%;
+			height: auto;
+			max-height: 400px;
+			background: #fafafa;
+			border: 1px solid #ccc;
+			margin-top: 10px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 15px;
+		}
+
+		th,
+		td {
+			border: 1px solid #ccc;
+			padding: 6px;
+			text-align: center;
+		}
+
+		tr:hover {
+			background: #eef;
+			cursor: pointer;
+		}
+
+		.optimal {
+			background: #d4edda;
+			font-weight: bold;
+		}
+
+		.ok {
+			color: green;
+		}
+
+		.bad {
+			color: red;
+		}
+
+		/* MODAL */
+		.modal {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.4);
+		}
+
+		.modal-content {
+			background: white;
+			max-width: 90%;
+			width: auto;
+			margin: 50px auto;
+			padding: 15px;
+			border-radius: 6px;
+			overflow-y: auto;
+		}
+
+		.option {
+			font-size: 16px;
+			padding: 12px;
+			border: 1px solid #ccc;
+			margin-top: 6px;
+			cursor: pointer;
+		}
+
+		.option:hover {
+			background: #eef;
+		}
+
+		.close {
+			text-align: right;
+			cursor: pointer;
+			color: red;
+		}
+
+		.drag {
+			cursor: move;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="container">
+		<h2>Калькулятор стекла для лестницы</h2>
+
+		<div class="row">
+			<div class="col">
+				<input id="hyp" placeholder="Длина марша (мм)" readonly onclick="openModal('hypModal')">
+				<input id="height" placeholder="Общая высота подъёма (мм)" readonly onclick="openModal('heightModal')">
+				<input id="stepWidth" placeholder="Ширина ступени (мм)" value="250">
+				<input id="glassThickness" placeholder="Толщина стекла (мм)" value="20">
+
+				<button onclick="calculate()">Рассчитать</button>
+				<button onclick="showAll()">Показать все допустимые варианты</button>
+
+				<div id="result"></div>
+				<div id="table"></div>
+			</div>
+
+			<div class="col">
+				<svg id="svg"></svg>
+			</div>
+		</div>
+	</div>
+
+	<!-- MODALS -->
+	<div class="modal" id="hypModal">
+		<div class="modal-content">
+			<div class="close" onclick="closeModal('hypModal')">✖</div>
+			<h3>Длина марша (мм)</h3>
+			<div class="option" onclick="setValue('hyp',3500)">3500</div>
+			<div class="option" onclick="setValue('hyp',4000)">4000</div>
+			<div class="option" onclick="setValue('hyp',4500)">4500</div>
+			<div class="option" onclick="setValue('hyp',5000)">5000</div>
+			<div class="option" onclick="setValue('hyp',5500)">5500</div>
+			<div class="option" onclick="setValue('hyp',6000)">6000</div>
+		</div>
+	</div>
+
+	<div class="modal" id="heightModal">
+		<div class="modal-content">
+			<div class="close" onclick="closeModal('heightModal')">✖</div>
+			<h3>Высота подъёма (мм)</h3>
+			<div class="option" onclick="setValue('height',2700)">2700</div>
+			<div class="option" onclick="setValue('height',2800)">2800</div>
+			<div class="option" onclick="setValue('height',3000)">3000</div>
+			<div class="option" onclick="setValue('height',3200)">3200</div>
+			<div class="option" onclick="setValue('height',3300)">3300</div>
+		</div>
+	</div>
+
+	<!-- Подключаем JS отдельно -->
+	<script src="calculator.js"></script>
+</body>
+
+</html>
